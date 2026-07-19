@@ -8,6 +8,11 @@ const tcpp = require("tcp-ping");
 
 require("dotenv").config();
 
+const isMac = process.platform === "darwin";
+const isLinux = process.platform === "linux";
+const iconExt = isLinux ? "png" : "ico";
+const iconPath = path.join(__dirname, "assets", "img", `icon.${iconExt}`);
+
 let mainWindow;
 let gameWindowCount = 0;
 let servers = {
@@ -44,7 +49,7 @@ const createMainWindow = () => {
       preload: __dirname + "/preload.js",
     },
   });
-  mainWindow.setIcon(path.join(__dirname, "/assets/img/icon.ico"));
+  mainWindow.setIcon(iconPath);
 
   mainWindow.loadFile(path.join(__dirname, "/index.html"));
 
@@ -59,7 +64,7 @@ const createMainWindow = () => {
     }
   });
 
-  const appTray = new Tray(path.join(__dirname, "/assets/img/icon.ico"));
+  const appTray = new Tray(iconPath);
   appTray.setContextMenu(
     Menu.buildFromTemplate([
       {
@@ -97,7 +102,7 @@ const createWikiWindow = (type) => {
     show: false,
     webPreferences: {},
   });
-  wikiWindow.setIcon(path.join(__dirname, "/assets/img/icon.ico"));
+  wikiWindow.setIcon(iconPath);
 
   wikiWindow.loadURL(`https://flyffipedia.com/${type}`);
 
@@ -121,7 +126,7 @@ const createGameWindow = () => {
     show: false,
     webPreferences: {},
   });
-  gameWindow.setIcon(path.join(__dirname, "/assets/img/icon.ico"));
+  gameWindow.setIcon(iconPath);
 
   gameWindow.loadURL("https://universe.flyff.com/play");
 

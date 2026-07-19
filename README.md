@@ -13,8 +13,18 @@
 
 ## Supported Platforms
 - [x] [Windows](https://github.com/ed3ath/flyff-universe-launcher/releases/latest)
-- [ ] Linux
+- [x] Linux (AppImage, deb, rpm)
 - [ ] Mac
+
+## Build from Source
+
+```bash
+npm install
+npm start          # Dev mode
+npm run dist:win   # Windows build
+npm run dist:linux # Linux build
+npm run dist:mac   # macOS build
+```
 
 ## License
 GPL-3.0

@@ -1,0 +1,40 @@
+appId: com.ed3ath.flyff-universe-launcher
+productName: Flyff Universe Launcher
+directories:
+  output: dist
+files:
+  - src/**/*
+  - node_modules/**/*
+  - package.json
+  - LICENSE.md
+
+win:
+  icon: src/assets/img/icon.ico
+  target:
+    - nsis
+
+mac:
+  icon: src/assets/img/icon.icns
+  target:
+    - dmg
+    - zip
+
+linux:
+  icon: src/assets/img/icon.png
+  category: Game
+  target:
+    - AppImage
+    - deb
+  desktop:
+    Name: Flyff Universe Launcher
+    Comment: Desktop launcher for Flyff Universe
+    Categories: Game;RolePlaying;
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+
+publish:
+  provider: github
+  owner: ed3ath
+  repo: flyff-universe-launcher

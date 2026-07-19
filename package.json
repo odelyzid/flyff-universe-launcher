@@ -14,7 +14,10 @@
     "deploy:mac": "electron-builder --mac --publish always",
     "postinstall": "install-app-deps"
   },
-  "author": "eD3ath",
+  "author": {
+    "name": "eD3ath",
+    "email": "ed3ath@users.noreply.github.com"
+  },
   "license": "GPL-3.0",
   "devDependencies": {
     "electron": "^19.0.1",
